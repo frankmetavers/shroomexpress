@@ -90,8 +90,16 @@ const Header = () => {
                                 </li>
                             </ul>
                         </div>
+                        <div className="header-search-holder ms-3">
+                            <form action="" className="d-flex align-items-center">
+                                <img src="/si_search-line.svg" width={18} height={18} alt="🔍" />
+                                <input type="text" className="header-search-input" placeholder="Search for products..." />
+                            </form>
+                        </div>
                     </div>
-                    <div className="header-right col-md-3"></div>
+                    <div className="header-right col-md-3 text-end">
+                        <Link className="red-btn-1 w-100 text-center d-table ms-auto me-0 px-5 w-auto">Log In</Link>
+                    </div>
                 </div>
             </div>
         </div>
