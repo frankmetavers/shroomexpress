@@ -1,0 +1,82 @@
+@charset "utf-8";
+:root {
+    --bg-1:#FAF8F5;
+    --dark-color-1: #0F3540;
+    --red-1: #E93E2A;
+}
+/*=========================================
+	font-family: 'Manrope', sans-serif;
+	ExtraLight 200
+	Light 300
+	Regular 400
+	Medium 500
+	Semibold 600
+	Bold 700
+	ExtraBold 800
+=========================================*/
+body{overflow: hidden; overflow-y: auto; background: var(--bg-1);}
+*,body,p{box-sizing: border-box; padding: 0px; margin: 0px;font-family: 'Manrope', sans-serif; font-weight: 400; font-size: 15px;}
+.container {
+    max-width: 1280px;
+}
+.top-header-text {
+	font-weight: 600;
+	font-size: 14px;
+	line-height: 1;
+    color: var(--dark-color-1);
+}
+.header-nav-li {
+	padding: 0px 13px;
+	position: relative;
+}
+.header-nav-link {
+	text-decoration: none;
+	font-weight: 600;
+	font-size: 14px;
+	line-height: 1;
+	transition: all 0.3s; cursor: pointer; color: var(--dark-color-1);
+}
+.header-nav-link:hover, .header-nav-link.active, .header-nav-li.active > .header-nav-link {
+	color: var(--red-1);
+}
+.header-nav-li.header-nav-li-has-submenu > .header-nav-link {
+	display: flex;
+	align-items: center;
+}
+.header-nav-li.header-nav-li-has-submenu > .header-nav-link::after {
+	content: "";
+	width: 16px;
+	height: 16px;
+	margin-left: 10px;
+	background: url("data:image/svg+xml,%3csvg%20width='16'%20height='16'%20viewBox='0%200%2016%2016'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cpath%20d='M3.5%205.75L8%2010.25L12.5%205.75'%20stroke='%230F3540'%20stroke-width='1.5'%20stroke-linecap='round'%20stroke-linejoin='round'/%3e%3c/svg%3e") center center / 16px no-repeat;
+	display: inline-block;
+}
+.header-nav-submenu {
+	position: absolute;
+	top: calc(100% + 0px);
+	min-width: 190px;
+	transition: all 0.3s;
+	opacity: 0;
+	visibility: hidden;
+	transform: translateY(15px);
+	left: 0;
+	padding-top: 10px;
+}
+.header-nav-li.header-nav-li-has-submenu:hover > .header-nav-submenu {
+	transition: all 0.3s;
+	opacity: 1;
+	visibility: visible;
+	transform: translateY(0);
+}
+.header-nav-link.header-nav-submenu-link {
+	padding-block: 10px;
+	display: block;
+}
+
+.header-nav-submenu > .header-nav-submenu-ul {
+	background: #fff;
+	box-shadow: 0px 5px 20px 0px rgba(0,0,0,0.1);
+	border-radius: 5px;
+	overflow: hidden;
+    padding-block: 8px;
+}
