@@ -12,9 +12,6 @@ const PageLinks = ({ title, description, keywords }) => {
       <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="true" />
       <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&display=swap" rel="stylesheet"/>
 
-      {/* Custom CSS */}
-      <link rel="stylesheet" href="/src/assets/css/style.css" />
-      <link rel="stylesheet" href="/src/assets/css/responsive.css" />
     </Helmet>
   );
 };
