@@ -45,7 +45,7 @@ const Home = () => {
     return (
     <>
         <PageLinks
-            title="Shroom Express - Canada's Best-Selling Shroom Strains"
+            title="Shroom Express | Canada's Best-Selling Shroom Strains"
             description="Discover Canada's best-selling shroom strains, loved for their balanced effects and consistent quality. From uplifting and creative highs to deeply relaxing experiences, these top picks remain customer favorites nationwide."
             keywords="shroom strains, Shroom Express, Best-Selling Shroom Strains"
         />
