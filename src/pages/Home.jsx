@@ -4,7 +4,7 @@ import Footer from "../components/Footer";
 import FooterLinks from "../components/FooterLinks";
 import LatestNews from "../components/LatestNews";
 import { Link } from "react-router-dom";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 /* ✅ LOCAL PRODUCT CARD COMPONENT */
 const ProductCard = ({ image, title, desc, price }) => {
@@ -18,7 +18,7 @@ const ProductCard = ({ image, title, desc, price }) => {
     };
 
     return (
-        <Link to="/about" className="prod-card-1 bg-white">
+        <Link to="/proddetails" className="prod-card-1 bg-white">
             <div className="prod-card-1-img-holder">
                 <img src={image} alt={title} />
             </div>
@@ -42,10 +42,23 @@ const ProductCard = ({ image, title, desc, price }) => {
 };
 
 const Home = () => {
+    // testimonials card highlight effect
+    const [activeIndex, setActiveIndex] = useState(0);
+
+    const cardsCount = 3; // number of testimonials
+    const delay = 2000;   // 3 seconds
+
+    useEffect(() => {
+        const interval = setInterval(() => {
+            setActiveIndex((prev) => (prev + 1) % cardsCount);
+        }, delay);
+
+        return () => clearInterval(interval);
+    }, []);
     return (
     <>
         <PageLinks
-            title="Shroom Express | Canada's Best-Selling Shroom Strains"
+            title="Shroom Express - Canada's Best-Selling Shroom Strains"
             description="Discover Canada's best-selling shroom strains, loved for their balanced effects and consistent quality. From uplifting and creative highs to deeply relaxing experiences, these top picks remain customer favorites nationwide."
             keywords="shroom strains, Shroom Express, Best-Selling Shroom Strains"
         />
@@ -93,7 +106,7 @@ const Home = () => {
                 <div className="container">
                     <h2 className="title-1">Canada's Best-Selling <span className="text-red-1">Shroom Strains</span></h2>
                     <hr className="divider-1" />
-                    <div className="row mt-4">
+                    <div className="row mt-4 listing-row-1">
                         <div className="col-md-3">
                             <ProductCard image="Melmac-final-1-1-920x920.png" title="Melmac (Dried)" desc="Melmac is a lab-bred variant of the famous Penis Envy mushroom." price="$35.00 - $170.00" />
                         </div>
@@ -104,7 +117,7 @@ const Home = () => {
                             <ProductCard image="Blue-Pulaski-final-1-1-920x920.png" title="Blue Pulaski (Dried)" desc="Blue Pulaski is a hybrid between two very popular strains, Melmac and Blue ..." price="$30.00 - $160.00" />
                         </div>
                         <div className="col-md-3">
-                            <ProductCard image="B-final-1-1-920x920.png" title="B+ (Dried)" desc="B+ Magic Mushroom Strain: Ideal for beginners seeking a gentle introduction to psychedelics.B+ Magic Mushroom Strain: Ideal for beginners seeking a gentle introduction to psychedelics." price="$42.00 - $265.00" />
+                            <ProductCard image="B-final-1-1-920x920.png" title="B+ (Dried)" desc="B+ Magic Mushroom Strain: Ideal for beginners seeking a gentle introduction to psychedelics." price="$42.00 - $265.00" />
                         </div>
                     </div>
                     <div className="row mt-3">
@@ -201,13 +214,41 @@ const Home = () => {
                             <Link className="red-btn-1 text-center px-4 d-inline-flex align-items-center">View More <img src="streamline_next.svg" width={20} height={20} alt="" className="ms-2" /></Link>
                         </div>
                         <div className="col-md-7 ms-auto me-0">
-                            <div className="testimonials-card-1">
+                            <div className={`testimonials-card-1 mb-3 ${activeIndex === 0 ? "highlight" : ""}`}>
                                 <div className="testimonials-card-1-left">
                                     <img src="dp-2.webp" className="object-fit-cover w-100 h-100" alt="Mehwish" />
                                 </div>
                                 <div className="testimonials-card-1-middle">
                                     <p className="testi-card-title-1">Mehwish</p>
                                     <p className="testi-card-cntnt-1">“Super smooth experience! The quality is amazing and delivery was fast and discreet. Highly recommended.”</p>
+                                </div>
+                                <div className="testimonials-card-1-right">
+                                    <svg width="47" height="47" viewBox="0 0 47 47" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M24.9688 23.5V13.2188C24.9688 10.789 26.9452 8.8125 29.375 8.8125H39.5831C40.0822 8.8125 40.5484 9.06645 40.818 9.48666C42.7773 12.5317 44.0625 14.8452 44.0625 19.0938C44.0625 21.8563 43.5289 24.5198 42.4776 27.0084C39.1843 34.9316 34.54 38.1731 26.4547 38.1875H26.4517C25.7517 38.1875 25.1494 37.6941 25.0116 37.0085C24.8739 36.3215 25.2397 35.633 25.8866 35.3634C29.7623 33.7482 30.9269 31.8565 32.2911 27.9062H29.375C26.9452 27.9062 24.9688 25.9298 24.9688 23.5ZM7.34375 27.9062H10.2598C8.89578 31.8565 7.73106 33.7482 3.85547 35.3632C3.20863 35.6329 2.84277 36.3213 2.98053 37.0084C3.11816 37.6941 3.72064 38.1875 4.42064 38.1875H4.42358C12.5089 38.1731 17.1532 34.9316 20.4465 27.0084C21.4977 24.5198 22.0312 21.8563 22.0312 19.0938C22.0312 14.8452 20.7461 12.5317 18.7868 9.48666C18.5171 9.06645 18.0509 8.8125 17.5519 8.8125H7.34375C4.914 8.8125 2.9375 10.789 2.9375 13.2188V23.5C2.9375 25.9298 4.914 27.9062 7.34375 27.9062Z" fill="#E8E8E8"/>
+                                    </svg>
+                                </div>
+                            </div>
+                            <div className={`testimonials-card-1 mb-3 ${activeIndex === 1 ? "highlight" : ""}`}>
+                                <div className="testimonials-card-1-left">
+                                    <img src="dp-4.webp" className="object-fit-cover w-100 h-100" alt="Jason M. - Vancouver" />
+                                </div>
+                                <div className="testimonials-card-1-middle">
+                                    <p className="testi-card-title-1">Jason M. - Vancouver</p>
+                                    <p className="testi-card-cntnt-1">“Great customer support and premium products. Effects were exactly as described. Will order again!”</p>
+                                </div>
+                                <div className="testimonials-card-1-right">
+                                    <svg width="47" height="47" viewBox="0 0 47 47" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M24.9688 23.5V13.2188C24.9688 10.789 26.9452 8.8125 29.375 8.8125H39.5831C40.0822 8.8125 40.5484 9.06645 40.818 9.48666C42.7773 12.5317 44.0625 14.8452 44.0625 19.0938C44.0625 21.8563 43.5289 24.5198 42.4776 27.0084C39.1843 34.9316 34.54 38.1731 26.4547 38.1875H26.4517C25.7517 38.1875 25.1494 37.6941 25.0116 37.0085C24.8739 36.3215 25.2397 35.633 25.8866 35.3634C29.7623 33.7482 30.9269 31.8565 32.2911 27.9062H29.375C26.9452 27.9062 24.9688 25.9298 24.9688 23.5ZM7.34375 27.9062H10.2598C8.89578 31.8565 7.73106 33.7482 3.85547 35.3632C3.20863 35.6329 2.84277 36.3213 2.98053 37.0084C3.11816 37.6941 3.72064 38.1875 4.42064 38.1875H4.42358C12.5089 38.1731 17.1532 34.9316 20.4465 27.0084C21.4977 24.5198 22.0312 21.8563 22.0312 19.0938C22.0312 14.8452 20.7461 12.5317 18.7868 9.48666C18.5171 9.06645 18.0509 8.8125 17.5519 8.8125H7.34375C4.914 8.8125 2.9375 10.789 2.9375 13.2188V23.5C2.9375 25.9298 4.914 27.9062 7.34375 27.9062Z" fill="#E8E8E8"/>
+                                    </svg>
+                                </div>
+                            </div>
+                            <div className={`testimonials-card-1 ${activeIndex === 2 ? "highlight" : ""}`}>
+                                <div className="testimonials-card-1-left">
+                                    <img src="dp-3.webp" className="object-fit-cover w-100 h-100" alt="Sophia L. - Montreal" />
+                                </div>
+                                <div className="testimonials-card-1-middle">
+                                    <p className="testi-card-title-1">Sophia L. - Montreal</p>
+                                    <p className="testi-card-cntnt-1">“Loved the packaging and product freshness. Very professional service and easy checkout process.”</p>
                                 </div>
                                 <div className="testimonials-card-1-right">
                                     <svg width="47" height="47" viewBox="0 0 47 47" fill="none" xmlns="http://www.w3.org/2000/svg">
